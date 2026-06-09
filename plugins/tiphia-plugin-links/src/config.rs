@@ -24,6 +24,8 @@ pub struct LinkItem {
     pub avatar_url: Option<String>,
     #[serde(default)]
     pub category: Option<String>,
+    #[serde(default)]
+    pub source: Option<String>,
 }
 
 pub async fn load_config(db: &DatabaseConnection, plugin_name: &str) -> AppResult<LinksConfig> {
@@ -155,7 +157,8 @@ mod tests {
                         "url": "https://www.rust-lang.org/",
                         "description": "Rust",
                         "avatar_url": null,
-                        "category": "Tech"
+                        "category": "Tech",
+                        "source": null
                     }
                 ]
             }
